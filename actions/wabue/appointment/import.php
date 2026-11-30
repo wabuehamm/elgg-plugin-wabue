@@ -14,16 +14,6 @@ use PhpOffice\PhpSpreadsheet\IOFactory;
 use PhpOffice\PhpSpreadsheet\Worksheet\CellIterator;
 use PhpOffice\PhpSpreadsheet\Shared;
 
-function roundToNextHour($date) {
-    $minutes = $date->format('i');
-    if ($minutes > 0) {
-        $date->modify("+1 hour");
-        $date->modify('-'.$minutes.' minutes');
-    }
-    return $date;
-}
-
-
 $headers = [
     "Was",
     "Von Wann",
@@ -101,7 +91,7 @@ foreach ($spreadsheet->getWorksheetIterator() as $worksheet) {
                         continue 3;
                     }
                     try {
-                        $from = roundToNextHour(Shared\Date::excelToDateTimeObject($value));
+                        $from = Shared\Date::excelToDateTimeObject($value);
                     } catch (Exception $e) {
                         $errors[]="Can't interpret date time field $value: ". $e->getMessage();
                         continue 3;
@@ -114,7 +104,7 @@ foreach ($spreadsheet->getWorksheetIterator() as $worksheet) {
                         continue 3;
                     }
                     try {
-                        $to = roundToNextHour(Shared\Date::excelToDateTimeObject($value));
+                        $to = Shared\Date::excelToDateTimeObject($value);
                     } catch (Exception $e) {
                         $errors[]="Can't interpret date time field $value: ". $e->getMessage();
                         continue 3;
